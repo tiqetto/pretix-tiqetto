@@ -1,0 +1,43 @@
+{% load i18n bootstrap3 static %}
+
+<form method="post" action="{{ receipt_url }}" data-entrance-evidence>
+  {% csrf_token %}
+
+  <h3>{% trans "Record entrance payment" %}</h3>
+
+  {% bootstrap_form_errors form %}
+
+  <div class="row">
+    <div class="col-md-5">{% bootstrap_field form.method %}</div>
+    <div class="col-md-5">{% bootstrap_field form.amount %}</div>
+  </div>
+  <div class="row">
+    <div class="col-md-5">{% bootstrap_field form.received_at %}</div>
+    <div class="col-md-5">{% bootstrap_field form.reference %}</div>
+  </div>
+  <div class="row" data-entrance-methods="card">
+    <div class="col-md-5">{% bootstrap_field form.terminal %}</div>
+  </div>
+  <div class="row" data-entrance-methods="transfer mobile">
+    <div class="col-md-5">{% bootstrap_field form.sending_bank %}</div>
+    <div class="col-md-5">{% bootstrap_field form.receiving_bank %}</div>
+  </div>
+  <div class="row" data-entrance-methods="paypal binance">
+    <div class="col-md-5">{% bootstrap_field form.payer_email %}</div>
+  </div>
+  <div class="row" data-entrance-methods="other">
+    <div class="col-md-5">{% bootstrap_field form.method_description %}</div>
+  </div>
+
+  <div class="row">
+    <div class="col-md-10">{% bootstrap_field form.notes %}</div>
+  </div>
+
+  <p>{% trans "Confirm only money actually received. A reference or screenshot is not proof of payment. Never enter card numbers, security codes or passwords." %}</p>
+
+  <button class="btn btn-primary" type="submit"><i class="fa fa-check" aria-hidden="true"></i> {% trans "Confirm received" %}</button>
+</form>
+
+<script src="{% static 'pretix_tiqetto/js/entrance.js' %}"></script>
+
+</br>

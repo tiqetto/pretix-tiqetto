@@ -1,0 +1,42 @@
+{% load i18n bootstrap3 %}
+
+<form method="post" action="{{ form_action }}">
+  {% csrf_token %}
+
+  <div class="row">
+    <div class="col-md-12">
+      <p>{% trans "Make your payment to one of the following bank accounts:" %}</p>
+
+      <ul class="list-inline">
+        {% for bank in banks %}
+          <li style="padding-top: 0.6rem; padding-bottom: 0.6rem;">
+            <strong>{{ bank.name }}</strong>
+            {% if bank.phone_number %}<br>{% trans "Phone Number" %}: {{ bank.phone_number }}{% endif %}
+            {% if bank.account_number %}<br>{% trans "Account No." %}: {{ bank.account_number }}{% endif %}
+          </li>
+        {% empty %}
+          <li>{% trans "The organizer has not configured bank details yet." %}</li>
+        {% endfor %}
+      </ul>
+
+      {% if additional_info %}
+        <div>{{ additional_info|linebreaks }}</div>
+      {% endif %}
+
+      <p>{% trans "Once the payment is done, please fill in the payment details below:" %}</p>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-md-5">
+      {% bootstrap_field form.sending_bank %}
+      {% bootstrap_field form.reference %}
+    </div>
+    <div class="col-md-5">
+      {% bootstrap_field form.receiving_bank %}
+      {% bootstrap_field form.payment_datetime %}
+    </div>
+  </div>
+
+  <button type="submit" class="btn btn-primary">{% trans "Submit payment details" %}</button>
+</form>

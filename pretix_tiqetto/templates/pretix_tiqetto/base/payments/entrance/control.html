@@ -1,0 +1,18 @@
+{% load i18n %}
+
+{% if evidence %}
+  <ul>
+    <li><strong>{% trans "Payment method" %}</strong>: {{ evidence.method }}</li>
+    <li><strong>{% trans "Amount received" %}</strong>: {{ evidence.amount }}</li>
+    <li><strong>{% trans "Payment date and time" %}</strong>: {{ evidence.received_at }}</li>
+    {% if evidence.reference %}<li><strong>{% trans "Transaction reference" %}</strong>: {{ evidence.reference }}</li>{% endif %}
+    {% if evidence.terminal %}<li><strong>{% trans "Terminal or acquirer" %}</strong>: {{ evidence.terminal }}</li>{% endif %}
+    {% if evidence.sending_bank %}<li><strong>{% trans "Sending bank" %}</strong>: {{ evidence.sending_bank }}</li>{% endif %}
+    {% if evidence.receiving_bank %}<li><strong>{% trans "Receiving bank" %}</strong>: {{ evidence.receiving_bank }}</li>{% endif %}
+    {% if evidence.payer_email %}<li><strong>{% trans "Payer email" %}</strong>: {{ evidence.payer_email }}</li>{% endif %}
+    {% if evidence.method_description %}<li><strong>{% trans "Payment method description" %}</strong>: {{ evidence.method_description }}</li>{% endif %}
+    {% if evidence.notes %}<li><strong>{% trans "Payment notes" %}</strong>: {{ evidence.notes|linebreaksbr }}</li>{% endif %}
+  </ul>
+{% else %}
+  <p>{% trans "No payment evidence has been submitted." %}</p>
+{% endif %}

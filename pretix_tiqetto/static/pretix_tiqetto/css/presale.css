@@ -1,0 +1,133 @@
+/* Presale CSS */
+:root {
+  --pretix-font-weight-bold: 600;
+  --pretix-bs-gray-300: #dee2e6;
+  --pretix-body-color: #212529;
+  --pretix-border-radius-base: 0.375rem;
+  --pretix-border-radius-small: 0.25rem;
+  --pretix-border-radius-large: 0.5rem;
+  --pretix-border-radius-0: 0;
+  --pretix-spacer-0: 0rem;
+  --pretix-spacer-1: 0.25rem;
+  --pretix-spacer-2: 0.5rem;
+  --pretix-spacer-3: 1rem;
+  --pretix-spacer-4: 1.5rem;
+  --pretix-spacer-5: 3rem;
+  --pretix-container-max-width-lg: 992px;
+}
+
+/* Scrollbar */
+html {
+  scrollbar-color: var(--pretix-brand-primary) var(--pretix-body-bg);
+  scrollbar-width: auto;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--pretix-body-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--pretix-brand-primary);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--pretix-brand-primary);
+}
+
+/* Selection colors */
+::selection {
+  color: contrast-color(var(--pretix-brand-primary));
+  background-color: var(--pretix-brand-primary);
+}
+
+::-moz-selection {
+  color: contrast-color(var(--pretix-brand-primary));
+  background-color: var(--pretix-brand-primary);
+}
+
+/* Typography styling */
+h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6 {
+  color: var(--pretix-body-color);
+  font-weight: var(--pretix-font-weight-bold);
+}
+
+body {
+  color: var(--pretix-body-color);
+  font-optical-sizing: auto;
+  font-variant-ligatures: common-ligatures;
+  text-rendering: geometricPrecision;
+}
+
+/* Event logo styling */
+.event-logo {
+  width: 100%;
+  height: auto;
+  min-height: 100px;
+  object-fit: cover;
+  object-position: left;
+}
+
+.content-header {
+  margin-top: var(--pretix-spacer-4) !important;
+}
+
+/* Body styling */
+body {
+  margin-bottom: var(--pretix-spacer-5) !important;
+}
+
+/* Main box styling */
+.main-box {
+  border: 1px solid var(--pretix-bs-gray-300);
+}
+
+@media (max-width: var(--pretix-container-max-width-lg)) {
+  .main-box {
+    border-radius: var(--pretix-border-radius-0);
+    overflow: hidden;
+  }
+}
+
+/* Content header styling */
+.content-header small {
+  margin-top: var(--pretix-spacer-1);
+}
+
+/* Button styling */
+.btn {
+  transition: color 0.15s ease-in-out,
+              background-color 0.15s ease-in-out,
+              border-color 0.15s ease-in-out,
+              box-shadow 0.15s ease-in-out;
+}
+
+/* Remove outline for focused elements */
+a:focus,
+a:active:focus,
+a.active:focus,
+button:focus,
+button:active:focus,
+button.active:focus,
+.btn:focus,
+.btn:active:focus,
+.btn.active:focus,
+.btn-checkbox:has(input:focus),
+input:focus,
+input[type="file"]:focus,
+input[type="radio"]:focus,
+input[type="checkbox"]:focus,
+.input-item-count-group:has(input:focus),
+.input-group-price:has(input:focus),
+.form-control:focus,
+div:focus,
+div:active:focus,
+summary:focus,
+summary:active:focus {
+  outline: none;
+}
+
+/* Dialog modal card styling */
+dialog.modal-card {
+  border: 1px solid var(--pretix-bs-gray-300);
+  box-shadow: none !important;
+}

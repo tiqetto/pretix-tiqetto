@@ -1,0 +1,59 @@
+[project]
+name = "pretix-tiqetto"
+version = "0.1.0"
+description = "Tiqetto Pretix plugin"
+readme = "README.md"
+requires-python = ">=3.12"
+license = {file = "LICENSE"}
+dependencies = [
+  "celery>=5,<6",
+  "Django>=5,<6",
+  "django-scopes>=2,<3",
+  "django-stubs[compatible-mypy]",
+  "django-stubs-ext",
+  "packaging",
+  "requests>=2,<3",
+]
+
+[dependency-groups]
+dev = [
+  "mypy",
+  "django-stubs[compatible-mypy]",
+  "pre-commit",
+  "pytest",
+  "pytest-django",
+  "ruff",
+]
+
+[project.entry-points."pretix.plugin"]
+pretix_tiqetto = "pretix_tiqetto:PluginApp"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["pretix_tiqetto*"]
+namespaces = false
+
+[tool.setuptools.package-data]
+pretix_tiqetto = ["static/**/*", "templates/**/*", "locale/**/*"]
+
+[tool.ruff]
+exclude = [".venv", "**/migrations/*"]
+
+[tool.mypy]
+check_untyped_defs = true
+disallow_incomplete_defs = true
+disallow_untyped_defs = true
+exclude = ["(^|/)tests/"]
+ignore_missing_imports = true
+plugins = ["mypy_django_plugin.main"]
+python_version = "3.12"
+
+[tool.django-stubs]
+django_settings_module = "test_settings"
+strict_settings = false
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "test_settings"
+pythonpath = ["."]
+addopts = ["--import-mode=importlib"]
+testpaths = ["pretix_tiqetto"]

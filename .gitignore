@@ -1,0 +1,17 @@
+# Python files.
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+
+# Cache files.
+.ruff_cache/
+.mypy_cache/
+.pytest_cache/
+
+# Editor files.
+.vscode/settings.json
+*.code-workspace
+.gitignore

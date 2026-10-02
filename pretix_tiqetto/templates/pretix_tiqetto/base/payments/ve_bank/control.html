@@ -1,0 +1,13 @@
+{% load i18n tz %}
+
+{% if evidence %}
+  <ul>
+    <li><strong>{% trans "Payment reference" %}</strong>: {{ evidence.reference }}</li>
+    <li><strong>{% trans "Sending bank" %}</strong>: ({{ evidence.sending_bank }}) {{ evidence.sending_bank_name }}</li>
+    <li><strong>{% trans "Receiving bank" %}</strong>: ({{ evidence.receiving_bank }}) - {{ evidence.receiving_bank_name }}</li>
+    <li><strong>{% trans "Payment date and time" %}</strong>: {{ evidence.payment_datetime }}</li>
+    <li><strong>{% trans "Submitted at" %}</strong>: {{ evidence.submitted_at }}</li>
+  </ul>
+{% else %}
+  <p>{% trans "No payment evidence has been submitted." %}</p>
+{% endif %}

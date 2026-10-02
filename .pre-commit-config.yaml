@@ -1,0 +1,34 @@
+# pre-commit configuration file.
+# https://pre-commit.com/
+
+default_stages: [pre-commit]
+
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: trailing-whitespace
+        description: Removes trailing whitespace from files.
+      - id: end-of-file-fixer
+        description: Ensures files end with a newline.
+      - id: mixed-line-ending
+        description: Checks for mixed line endings in files.
+      - id: check-case-conflict
+        description: Checks for case conflicts in files.
+      - id: check-yaml
+        description: Checks YAML files for syntax errors.
+
+  - repo: https://github.com/mrtazz/checkmake
+    rev: v0.3.0
+    hooks:
+      - id: checkmake
+        name: Lint Makefile
+        description: Checks Makefiles for common issues and best practices.
+        files: ^(Makefile|.*\.mk)$
+
+  - repo: https://github.com/opensource-nepal/commitlint
+    rev: v2.0.0
+    hooks:
+      - id: commitlint
+        stages: [commit-msg]
+        description: Lints commit messages according to conventional commit standards.

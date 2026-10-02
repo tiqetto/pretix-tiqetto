@@ -1,0 +1,401 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: pretix-tiqetto\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-10-09 17:13+0000\n"
+"PO-Revision-Date: 2026-09-29 00:00+0000\n"
+"Last-Translator: Tiqetto\n"
+"Language-Team: Spanish\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps.py:15 apps.py:21
+msgid "Tiqetto Plugin"
+msgstr "Complemento Tiqetto"
+
+#: apps.py:22
+msgid "Tiqetto Pretix Plugin."
+msgstr "Complemento de Tiqetto para Pretix."
+
+#: base/payments/entrance/forms.py:18
+msgid "Cash"
+msgstr "Efectivo"
+
+#: base/payments/entrance/forms.py:19
+msgid "External card terminal"
+msgstr "Terminal de tarjetas externo"
+
+#: base/payments/entrance/forms.py:20
+msgid "Bank transfer"
+msgstr "Transferencia bancaria"
+
+#: base/payments/entrance/forms.py:21
+msgid "Mobile Payment"
+msgstr "Pago móvil"
+
+#: base/payments/entrance/forms.py:22
+msgid "External PayPal payment"
+msgstr "Pago externo de PayPal"
+
+#: base/payments/entrance/forms.py:23
+msgid "Binance"
+msgstr "Binance"
+
+#: base/payments/entrance/forms.py:24
+msgid "Other"
+msgstr "Otro"
+
+#: base/payments/entrance/forms.py:28
+#: templates/pretix_tiqetto/base/payments/entrance/control.html:5
+msgid "Payment method"
+msgstr "Método de pago"
+
+#: base/payments/entrance/forms.py:32
+#: templates/pretix_tiqetto/base/payments/entrance/control.html:6
+msgid "Amount received"
+msgstr "Importe recibido"
+
+#: base/payments/entrance/forms.py:36 base/payments/ve_bank/models.py:48
+#: base/payments/ve_bank/providers.py:274
+#: templates/pretix_tiqetto/base/payments/entrance/control.html:7
+#: templates/pretix_tiqetto/base/payments/ve_bank/control.html:8
+msgid "Payment date and time"
+msgstr "Fecha y hora del pago"
+
+#: base/payments/entrance/forms.py:44
+#: templates/pretix_tiqetto/base/payments/entrance/control.html:8
+msgid "Transaction reference"
+msgstr "Referencia de la transacción"
+
+#: base/payments/entrance/forms.py:47
+#: templates/pretix_tiqetto/base/payments/entrance/control.html:9
+msgid "Terminal or acquirer"
+msgstr "Terminal o adquirente"
+
+#: base/payments/entrance/forms.py:50 base/payments/ve_bank/models.py:36
+#: base/payments/ve_bank/providers.py:281
+#: templates/pretix_tiqetto/base/payments/entrance/control.html:10
+#: templates/pretix_tiqetto/base/payments/ve_bank/control.html:6
+msgid "Sending bank"
+msgstr "Banco emisor"
+
+#: base/payments/entrance/forms.py:52 base/payments/entrance/forms.py:60
+#: base/payments/ve_bank/providers.py:72 base/payments/ve_bank/providers.py:282
+#: base/payments/ve_bank/providers.py:288
+msgid "Select a bank"
+msgstr "Seleccione un banco"
+
+#: base/payments/entrance/forms.py:58 base/payments/ve_bank/models.py:42
+#: base/payments/ve_bank/providers.py:286
+#: templates/pretix_tiqetto/base/payments/entrance/control.html:11
+#: templates/pretix_tiqetto/base/payments/ve_bank/control.html:7
+msgid "Receiving bank"
+msgstr "Banco receptor"
+
+#: base/payments/entrance/forms.py:66
+#: templates/pretix_tiqetto/base/payments/entrance/control.html:12
+msgid "Payer email"
+msgstr "Correo electrónico del pagador"
+
+#: base/payments/entrance/forms.py:70
+#: templates/pretix_tiqetto/base/payments/entrance/control.html:13
+msgid "Payment method description"
+msgstr "Descripción del método de pago"
+
+#: base/payments/entrance/forms.py:75
+#: templates/pretix_tiqetto/base/payments/entrance/control.html:14
+msgid "Payment notes"
+msgstr "Notas del pago"
+
+#: base/payments/entrance/forms.py:97
+msgid "Enter a positive amount no greater than the remaining balance."
+msgstr "Introduzca un importe positivo que no supere el saldo pendiente."
+
+#: base/payments/entrance/forms.py:104
+msgid "The payment date cannot be in the future."
+msgstr "La fecha del pago no puede estar en el futuro."
+
+#: base/payments/entrance/forms.py:110
+msgid "Enter the transaction reference."
+msgstr "Introduzca la referencia de la transacción."
+
+#: base/payments/entrance/forms.py:122
+msgid "This field is required."
+msgstr "Este campo es obligatorio."
+
+#: base/payments/entrance/forms.py:133 base/payments/ve_bank/models.py:30
+msgid "Enter a numeric payment reference."
+msgstr "Introduzca una referencia de pago numérica."
+
+#: base/payments/entrance/providers.py:26
+msgid "Pay at entrance"
+msgstr "Pagar en la entrada"
+
+#: base/payments/entrance/providers.py:41
+msgid "Place the order, then record and confirm the payment on the order page."
+msgstr ""
+"Realice el pedido y luego registre y confirme el pago en la página del "
+"pedido."
+
+#: base/payments/entrance/providers.py:50
+msgid "Your payment will be confirmed by the event staff."
+msgstr "El personal del evento confirmará su pago."
+
+#: base/payments/entrance/views.py:86
+msgid "Partial payment confirmed. The remaining balance is still unpaid."
+msgstr "Pago parcial confirmado. El saldo restante sigue pendiente."
+
+#: base/payments/entrance/views.py:89
+msgid "Payment confirmed."
+msgstr "Pago confirmado."
+
+#: base/payments/entrance/views.py:124
+msgid ""
+"Approve the order if needed and check its payment eligibility before "
+"recording a receipt."
+msgstr ""
+"Apruebe el pedido si es necesario y compruebe si puede recibir pagos antes "
+"de registrar un cobro."
+
+#: base/payments/entrance/views.py:159
+#, python-format
+msgid "Receipt confirmation needs review. Do not charge again: %(error)s"
+msgstr ""
+"La confirmación del cobro requiere revisión. No cobre de nuevo: %(error)s"
+
+#: base/payments/ve_bank/models.py:22
+msgid "Payment"
+msgstr "Pago"
+
+#: base/payments/ve_bank/models.py:25 base/payments/ve_bank/providers.py:262
+#: templates/pretix_tiqetto/base/payments/ve_bank/control.html:5
+msgid "Payment reference"
+msgstr "Referencia de pago"
+
+#: base/payments/ve_bank/models.py:33
+msgid "Enter the numeric payment reference."
+msgstr "Introduzca la referencia numérica del pago."
+
+#: base/payments/ve_bank/models.py:39
+msgid "Select the bank from which the payment was sent."
+msgstr "Seleccione el banco desde el que se realizó el pago."
+
+#: base/payments/ve_bank/models.py:45
+msgid "Select the bank to which the payment was sent."
+msgstr "Seleccione el banco al que se realizó el pago."
+
+#: base/payments/ve_bank/models.py:49
+msgid "Enter the date and time when the payment was made."
+msgstr "Indique la fecha y hora en que se realizó el pago."
+
+#: base/payments/ve_bank/models.py:52
+msgid "Submission date and time"
+msgstr "Fecha y hora de envío"
+
+#: base/payments/ve_bank/models.py:53
+msgid "The date and time when this payment evidence was submitted."
+msgstr "La fecha y hora en que se envió este comprobante de pago."
+
+#: base/payments/ve_bank/models.py:60
+msgid "Payment Evidence"
+msgstr "Comprobante de pago"
+
+#: base/payments/ve_bank/models.py:61
+msgid "Payment Evidences"
+msgstr "Comprobantes de pago"
+
+#: base/payments/ve_bank/providers.py:35
+msgid "Mobile Payment / Bank Transfer"
+msgstr "Pago móvil / Transferencia bancaria"
+
+#: base/payments/ve_bank/providers.py:59
+msgid ""
+"No money is transferred by this provider. Test orders must also be confirmed "
+"manually."
+msgstr ""
+"Este proveedor no transfiere dinero. Los pedidos de prueba también deben "
+"confirmarse manualmente."
+
+#: base/payments/ve_bank/providers.py:71
+#, python-format
+msgid "Bank %(number)s"
+msgstr "Banco %(number)s"
+
+#: base/payments/ve_bank/providers.py:76
+#: templates/pretix_tiqetto/base/payments/ve_bank/pending_form.html:14
+msgid "Phone Number"
+msgstr "Número de teléfono"
+
+#: base/payments/ve_bank/providers.py:80
+#: templates/pretix_tiqetto/base/payments/ve_bank/pending_form.html:15
+msgid "Account No."
+msgstr "N.º de cuenta"
+
+#: base/payments/ve_bank/providers.py:85
+msgid "Additional Information"
+msgstr "Información adicional"
+
+#: base/payments/ve_bank/providers.py:88
+msgid "Any additional information regarding the payment."
+msgstr "Cualquier información adicional sobre el pago."
+
+#: base/payments/ve_bank/providers.py:112
+#, python-format
+msgid "Bank %(number)s must have a phone number or account number."
+msgstr ""
+"El banco %(number)s debe tener un número de teléfono o un número de cuenta."
+
+#: base/payments/ve_bank/providers.py:117
+#, python-format
+msgid "Bank details in row %(number)s must include a bank."
+msgstr "La fila %(number)s de datos bancarios debe incluir un banco."
+
+#: base/payments/ve_bank/providers.py:122
+msgid "Configure at least one bank."
+msgstr "Configure al menos un banco."
+
+#: base/payments/ve_bank/providers.py:264
+msgid "Enter the numeric payment reference, including leading zeros."
+msgstr ""
+"Introduzca la referencia numérica del pago, incluidos los ceros iniciales."
+
+#: base/payments/ve_bank/providers.py:283
+msgid "Bank the payment was made from."
+msgstr "Banco desde el que se realizó el pago."
+
+#: base/payments/ve_bank/providers.py:294
+msgid "Bank the payment was made to."
+msgstr "Banco al que se realizó el pago."
+
+#: base/payments/ve_bank/providers.py:379
+msgid "This payment can no longer be submitted."
+msgstr "Ya no es posible enviar este pago."
+
+#: base/payments/ve_bank/providers.py:416
+msgid "The payment information is missing or invalid."
+msgstr "La información del pago falta o no es válida."
+
+#: base/payments/ve_bank/providers.py:461
+msgid ""
+"Open your order page to submit your payment reference, date, and bank "
+"details. The order remains unpaid until the organizer verifies the transfer."
+msgstr ""
+"Abra la página de su pedido para enviar la referencia, la fecha y los datos "
+"bancarios del pago. El pedido permanecerá sin pagar hasta que el organizador "
+"verifique la transferencia."
+
+#: base/payments/ve_bank/views.py:82
+msgid "This order can no longer accept payment details."
+msgstr "Este pedido ya no puede recibir datos de pago."
+
+#: base/payments/ve_bank/views.py:96
+msgid "Enter all required payment details."
+msgstr "Introduzca todos los datos de pago obligatorios."
+
+#: base/payments/ve_bank/views.py:106
+msgid "Your payment details were submitted for organizer review."
+msgstr "Sus datos de pago se enviaron al organizador para su revisión."
+
+#: control/auth/backends.py:25
+msgid "Login with OpenID connect"
+msgstr "Iniciar sesión con OpenID Connect"
+
+#: control/auth/views.py:83
+msgid "Invalid authentication state. Please try again."
+msgstr "El estado de autenticación no es válido. Inténtelo de nuevo."
+
+#: control/auth/views.py:92
+msgid "Failed to obtain access token from the SSO provider."
+msgstr "No se pudo obtener el token de acceso del proveedor SSO."
+
+#: control/auth/views.py:101
+msgid "Failed to fetch user info from the SSO provider."
+msgstr "No se pudo obtener la información del usuario del proveedor SSO."
+
+#: control/auth/views.py:106
+msgid "Failed to parse user info from the SSO provider."
+msgstr "No se pudo interpretar la información del usuario del proveedor SSO."
+
+#: control/auth/views.py:119
+msgid ""
+"The SSO provider did not provide required user data (email, sub, or roles)."
+msgstr ""
+"El proveedor SSO no proporcionó los datos obligatorios del usuario (correo "
+"electrónico, sub o roles)."
+
+#: control/auth/views.py:128
+msgid "You do not have control panel access. Contact an administrator."
+msgstr ""
+"No tiene acceso al panel de control. Póngase en contacto con un "
+"administrador."
+
+#: control/auth/views.py:148
+#, python-format
+msgid "Failed to create or get user: %s"
+msgstr "No se pudo crear ni obtener el usuario: %s"
+
+#: control/auth/views.py:154
+msgid "Failed to create or get user: email address already taken."
+msgstr ""
+"No se pudo crear ni obtener el usuario: la dirección de correo electrónico "
+"ya está en uso."
+
+#: templates/pretix_tiqetto/base/payments/entrance/control.html:17
+#: templates/pretix_tiqetto/base/payments/ve_bank/control.html:12
+msgid "No payment evidence has been submitted."
+msgstr "No se ha enviado ningún comprobante de pago."
+
+#: templates/pretix_tiqetto/base/payments/entrance/receipt.html:6
+msgid "Record entrance payment"
+msgstr "Registrar pago en la entrada"
+
+#: templates/pretix_tiqetto/base/payments/entrance/receipt.html:36
+msgid ""
+"Confirm only money actually received. A reference or screenshot is not proof "
+"of payment. Never enter card numbers, security codes or passwords."
+msgstr ""
+"Confirme solo el dinero recibido. Una referencia o captura no demuestra el "
+"pago. Nunca introduzca números de tarjeta, códigos de seguridad ni "
+"contraseñas."
+
+#: templates/pretix_tiqetto/base/payments/entrance/receipt.html:38
+msgid "Confirm received"
+msgstr "Confirmar recepción"
+
+#: templates/pretix_tiqetto/base/payments/ve_bank/control.html:9
+msgid "Submitted at"
+msgstr "Enviado el"
+
+#: templates/pretix_tiqetto/base/payments/ve_bank/pending_form.html:8
+msgid "Make your payment to one of the following bank accounts:"
+msgstr "Realice el pago a una de las siguientes cuentas bancarias:"
+
+#: templates/pretix_tiqetto/base/payments/ve_bank/pending_form.html:18
+msgid "The organizer has not configured bank details yet."
+msgstr "El organizador aún no ha configurado los datos bancarios."
+
+#: templates/pretix_tiqetto/base/payments/ve_bank/pending_form.html:26
+msgid "Once the payment is done, please fill in the payment details below:"
+msgstr "Una vez realizado el pago, complete los siguientes datos:"
+
+#: templates/pretix_tiqetto/base/payments/ve_bank/pending_form.html:41
+msgid "Submit payment details"
+msgstr "Enviar datos de pago"
+
+#: templates/pretix_tiqetto/base/payments/ve_bank/selection.html:4
+msgid ""
+"The payment instructions will be available on your order page after you "
+"place your order."
+msgstr ""
+"Las instrucciones de pago estarán disponibles en la página de su pedido "
+"después de realizarlo."
+
+#: templates/pretix_tiqetto/base/payments/ve_bank/selection.html:5
+msgid ""
+"Your order will remain unpaid until the organizer verifies your transfer."
+msgstr ""
+"Su pedido permanecerá sin pagar hasta que el organizador verifique la "
+"transferencia."
