@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## v0.2.0
+
 ### Added
 
 - Staff email notifications for new and updated bank payment evidence, with order details and a link for review.
