@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- Staff email notifications for new and updated bank payment evidence, with order details and a link for review.
+  Recipients must enable "Bank payment evidence submitted" in their pretix notification settings.
+
 ## v0.1.0
 
 Initial release.

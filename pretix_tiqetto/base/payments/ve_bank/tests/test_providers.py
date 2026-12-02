@@ -142,8 +142,9 @@ class TestVEBankPaymentProvider(TestCase):
         order = SimpleNamespace(
             meta_info_data={"other": {"keep": True}},
             save=Mock(),
+            log_action=Mock(),
         )
-        payment = SimpleNamespace(pk=8)
+        payment = SimpleNamespace(pk=8, local_id=2)
 
         self.provider.save_payment_evidence(order, payment, {"reference": "001234"})
 
@@ -162,3 +163,34 @@ class TestVEBankPaymentProvider(TestCase):
         )
         order.save.assert_called_once_with(update_fields=["meta_info"])
         self.assertNotIn("meta_info_data", order.__dict__)
+        order.log_action.assert_called_once_with(
+            "pretix_tiqetto.payment.ve_bank.evidence.submitted",
+            data={"local_id": 2, "reference": "001234"},
+        )
+
+    @patch.object(PaymentEvidence.objects, "update_or_create")
+    def test_updating_evidence_notifies_again(self, upsert_mock):
+        """Notify staff when customers replace previously submitted evidence."""
+        evidence = Mock()
+        evidence.as_order_metadata.return_value = {"reference": "009876"}
+        upsert_mock.return_value = (evidence, False)
+        order = SimpleNamespace(meta_info_data={}, save=Mock(), log_action=Mock())
+        payment = SimpleNamespace(pk=8, local_id=2)
+
+        self.provider.save_payment_evidence(order, payment, {"reference": "009876"})
+
+        order.log_action.assert_called_once_with(
+            "pretix_tiqetto.payment.ve_bank.evidence.submitted",
+            data={"local_id": 2, "reference": "009876"},
+        )
+
+    @patch.object(PaymentEvidence.objects, "update_or_create")
+    def test_failed_evidence_save_does_not_notify(self, upsert_mock):
+        """Do not announce evidence that could not be saved."""
+        upsert_mock.side_effect = ValidationError("Invalid evidence")
+        order = SimpleNamespace(log_action=Mock())
+
+        with self.assertRaises(ValidationError):
+            self.provider.save_payment_evidence(order, Mock(), {})
+
+        order.log_action.assert_not_called()

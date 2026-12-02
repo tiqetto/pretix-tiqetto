@@ -2,6 +2,8 @@
 
 Tiqetto integration plugin for Pretix.
 
+See the [changelog](CHANGELOG.md) for release notes.
+
 ## Setup
 
 1. Install the plugin into the pretix Python environment: `pip install .` from this repository.
@@ -24,6 +26,12 @@ This SSO configuration is separate from **Pay at entrance** receipt authorizatio
 
 - **Mobile Payment / Bank Transfer**: available for VES and USD. Configure at least one bank. Each bank needs a phone number or account number. Up to three banks and optional plain-text payment instructions are supported.
 - **Pay at entrance**: no extra provider fields. Enable **Hide payment method** and share pretix's unlock link. The link controls visibility, not receipt authorization.
+
+For bank evidence emails, open your pretix user notification settings and enable email for **Bank payment evidence submitted**.
+You can enable it for all events or for a specific event.
+Recipients need permission to view orders and must keep notifications enabled.
+Each successful submission or update triggers a notification with order details and a link for staff review.
+The order remains unpaid until staff confirm the payment.
 
 ## Features
 

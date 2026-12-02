@@ -12,6 +12,14 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+#: base/payments/ve_bank/signals.py
+msgid "Bank payment evidence submitted"
+msgstr "Comprobante de pago bancario enviado"
+
+#: base/payments/ve_bank/signals.py
+msgid "Payment evidence submitted for order {order.code}. Review the payment."
+msgstr "Se envió un comprobante de pago para el pedido {order.code}. Revise el pago."
+
 #: apps.py:15 apps.py:21
 msgid "Tiqetto Plugin"
 msgstr "Complemento Tiqetto"

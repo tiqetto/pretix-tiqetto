@@ -33,6 +33,7 @@ class PluginApp(PluginConfig):
             register_entrance_payment_provider,
         )
         from pretix_tiqetto.base.payments.ve_bank.signals import (  # noqa: F401
+            register_ve_bank_notification_types,
             register_ve_bank_payment_provider,
         )
         from pretix_tiqetto.control.events.signals import (  # noqa: F401

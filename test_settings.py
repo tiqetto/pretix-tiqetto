@@ -44,6 +44,8 @@ pretix_api.eventreverse_absolute = MagicMock(
     side_effect=lambda event, name, kwargs=None: f"/{name}/"
 )
 pretix_api.register_payment_providers = Signal()
+pretix_api.register_notification_types = Signal()
+pretix_api.parametrized_order_notification_type = MagicMock()
 pretix_api.order_placed = Signal()
 pretix_api.global_html_head = Signal()
 pretix_api.register_fonts = Signal()

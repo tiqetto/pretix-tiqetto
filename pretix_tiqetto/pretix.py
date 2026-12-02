@@ -212,6 +212,30 @@ def get_register_payment_providers() -> Any:
         ) from exception
 
 
+def get_register_notification_types() -> Any:
+    """Import Pretix's register_notification_types signal."""
+    try:
+        module = import_module("pretix.base.signals")
+
+        return module.register_notification_types
+    except (ImportError, AttributeError) as exception:
+        raise RuntimeError(
+            "Could not import Pretix's register_notification_types signal."
+        ) from exception
+
+
+def get_parametrized_order_notification_type() -> Any:
+    """Import Pretix's order notification type."""
+    try:
+        module = import_module("pretix.base.notifications")
+
+        return module.ParametrizedOrderNotificationType
+    except (ImportError, AttributeError) as exception:
+        raise RuntimeError(
+            "Could not import Pretix's ParametrizedOrderNotificationType class."
+        ) from exception
+
+
 def get_event_view_mixin() -> Any:
     """Import Pretix's EventViewMixin class."""
     try:
@@ -279,6 +303,8 @@ _COMPONENT_GETTERS = {
     "order_error": "get_order_error",
     "order_placed": "get_order_placed",
     "register_payment_providers": "get_register_payment_providers",
+    "register_notification_types": "get_register_notification_types",
+    "parametrized_order_notification_type": "get_parametrized_order_notification_type",
     "event_view_mixin": "get_event_view_mixin",
     "order_detail_mixin": "get_order_detail_mixin",
     "eventreverse_func": "get_eventreverse",

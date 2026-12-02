@@ -26,6 +26,7 @@ from pretix_tiqetto.pretix import order_payment_model as OrderPayment
 from pretix_tiqetto.pretix import payment_exception as PaymentException
 
 VENEZUELA_BANK_NAMES = dict(VENEZUELA_BANKS)
+EVIDENCE_SUBMITTED_ACTION = "pretix_tiqetto.payment.ve_bank.evidence.submitted"
 
 
 class VEBankPaymentProvider(BasePaymentProvider):
@@ -219,6 +220,11 @@ class VEBankPaymentProvider(BasePaymentProvider):
 
         # Pretix caches the decoded JSON; discard it so the next read sees this save.
         order.__dict__.pop("meta_info_data", None)
+
+        order.log_action(
+            EVIDENCE_SUBMITTED_ACTION,
+            data={"local_id": payment.local_id, **evidence.as_order_metadata()},
+        )
 
     def payment_is_valid_session(self, request: HttpRequest) -> bool:
         """Validate if the payment session is valid."""
