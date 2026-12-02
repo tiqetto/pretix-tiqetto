@@ -1,6 +1,6 @@
 [project]
 name = "pretix-tiqetto"
-version = "0.1.0"
+version = "0.2.0"
 description = "Tiqetto Pretix plugin"
 readme = "README.md"
 requires-python = ">=3.12"
